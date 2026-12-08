@@ -1,77 +1,51 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
     <title>Amdahl's Law Speedup Calculator</title>
     <link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-<div class="container">
-
-    <header>
+    <div class="container">
         <h1>Amdahl's Law Speedup Calculator</h1>
-        <p>CPU Performance Calculator</p>
-    </header>
 
-    <div class="section">
-        <h2>Speedup Calculator</h2>
+        <!-- Feature 1 & 2: Fraction Input + Interactive Slider -->
+        <div class="input-group">
+            <label for="fraction-slider">
+                Fraction Improved (f): <span id="fraction-display" class="badge">0.50 (50%)</span>
+            </label>
+            <input type="range" id="fraction-slider" min="0" max="1" step="0.01" value="0.50" oninput="syncSliderToInput()">
+            <input type="number" id="fraction" placeholder="e.g., 0.50" step="0.01" min="0" max="1" value="0.50" oninput="syncInputToSlider()">
+        </div>
 
-        <label>Fraction Improved (0 to 1)</label>
-        <input type="number" id="fraction"
-        placeholder="Example: 0.5" step="any">
+        <!-- Speedup of Enhanced Part (s) -->
+        <div class="input-group">
+            <label for="speedup-input">Speedup of Enhanced Part (s):</label>
+            <input type="number" id="speedup-input" placeholder="e.g., 4" min="1" value="4">
+        </div>
 
-        <label>Speedup of Improved Part</label>
-        <input type="number" id="speedup"
-        placeholder="Example: 2" step="any">
+        <button onclick="calculateAmdahl()">Calculate Speedup</button>
 
-        <button type="button" onclick="calculateSpeedup()">
-            Calculate Speedup
-        </button>
+        <!-- Result Area -->
+        <div id="result" class="result-card">
+            Adjust the slider or enter values to see speedup...
+        </div>
 
-        <div class="result-area">
-            <h3>Calculation Result</h3>
-            <p id="result">Your result will appear here.</p>
+        <!-- Visual Bar Chart -->
+        <div class="chart-box">
+            <h3>Execution Time Comparison</h3>
+            <div class="bar-wrapper">
+                <span class="bar-label">Old Execution Time (100%)</span>
+                <div id="old-time-bar" class="bar old-bar">1.00x</div>
+            </div>
+            <div class="bar-wrapper">
+                <span class="bar-label">New Execution Time</span>
+                <div id="new-time-bar" class="bar new-bar">0.625x</div>
+            </div>
         </div>
     </div>
 
-    <div class="section">
-        <h2>Improved Fraction</h2>
-        <label>Fraction Slider</label>
-
-        <input type="range" id="slider"
-        min="0" max="100" value="50">
-
-        <p>Use the slider to select a fraction.</p>
-    </div>
-
-    <div class="section">
-        <h2>Performance Comparison</h2>
-
-        <p>Old Time</p>
-        <div class="bar old">Old Time</div>
-
-        <p>New Time</p>
-        <div class="bar new">New Time</div>
-    </div>
-
-    <div class="section">
-        <h2>Calculation Steps</h2>
-
-        <p>1. Enter the fraction improved.</p>
-        <p>2. Enter the speedup of improved part.</p>
-        <p>3. Apply Amdahl's Law formula.</p>
-        <p>4. Display the final speedup.</p>
-    </div>
-
-    <footer>
-        <p>CA Lab Project - Group G09</p>
-        <p>Muhammad Zain Ul Hassan - 24-CS-097</p>
-    </footer>
-
-</div>
-
-<script src="script.js"></script>
-
+    <script src="script.js"></script>
 </body>
 </html>
