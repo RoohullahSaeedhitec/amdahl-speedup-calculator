@@ -1,96 +1,145 @@
 body {
-    font-family: Arial, sans-serif;
-    background-color: #f2f5f9;
-    margin: 30px;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin: 40px;
+    background-color: #eef2f6;
+    color: #222;
 }
 
 .container {
-    width: 80%;
+    background: #ffffff;
+    padding: 28px;
+    border-radius: 10px;
+    box-shadow: 0 6px 16px rgba(31, 56, 100, 0.12);
+    max-width: 600px;
     margin: auto;
+    border-top: 5px solid #1F3864;
 }
 
-header {
-    background-color: #1F3864;
-    color: white;
-    text-align: center;
-    padding: 25px;
-    border-radius: 10px;
-}
-
-header h1 {
-    margin-bottom: 10px;
-}
-
-.section {
-    background-color: white;
-    padding: 20px;
-    margin-top: 20px;
-    border-radius: 10px;
-}
-
-h2 {
+h1 {
     color: #1F3864;
+    font-size: 24px;
+    margin-bottom: 22px;
+    text-align: center;
+}
+
+.input-group {
+    margin-bottom: 16px;
 }
 
 label {
-    display: block;
-    margin-top: 15px;
-}
-
-input {
-    padding: 10px;
-    width: 90%;
-    margin-top: 8px;
-}
-
-input[type="range"] {
-    width: 90%;
-}
-
-button {
-    background-color: #1F3864;
-    color: white;
-    padding: 12px 20px;
-    border: none;
-    margin-top: 20px;
-    cursor: pointer;
-    border-radius: 5px;
-}
-
-button:hover {
-    background-color: #34568B;
-}
-
-.result-area {
-    background-color: #e2eaf5;
-    padding: 15px;
-    margin-top: 20px;
-    border-radius: 5px;
-}
-
-.result-area h3 {
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    font-size: 14px;
     color: #1F3864;
 }
 
-.bar {
-    padding: 10px;
+/* Feature 2: Coloured Badge for Live Slider Value */
+.badge {
+    background-color: #e0ebff;
+    color: #1F3864;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 13px;
+    border: 1px solid #b3c9f7;
+}
+
+/* Feature 2: Custom Range Slider Styling */
+input[type="range"] {
+    width: 100%;
+    accent-color: #2b579a;
+    cursor: pointer;
+    margin-bottom: 8px;
+}
+
+input[type="number"] {
+    padding: 10px 12px;
+    font-size: 15px;
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #ccd4e0;
+    border-radius: 6px;
+    background-color: #fafbfd;
+}
+
+input[type="number"]:focus {
+    outline: none;
+    border-color: #2b579a;
+    background-color: #ffffff;
+}
+
+button {
+    padding: 12px 20px;
+    background: linear-gradient(135deg, #1F3864, #2b579a);
     color: white;
-    margin: 10px 0;
-    border-radius: 5px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 8px;
+    width: 100%;
+    transition: opacity 0.2s ease;
 }
 
-.old {
-    background-color: #1F3864;
-    width: 90%;
+button:hover {
+    opacity: 0.92;
 }
 
-.new {
-    background-color: #28a745;
-    width: 50%;
+.result-card {
+    margin-top: 20px;
+    padding: 14px;
+    background: #f0f5ff;
+    border-left: 5px solid #2b579a;
+    border-radius: 4px;
+    font-weight: 600;
+    color: #1F3864;
 }
 
-footer {
-    text-align: center;
-    color: #555;
+/* Bar Chart Colours */
+.chart-box {
     margin-top: 25px;
+    padding-top: 15px;
+    border-top: 1px solid #e1e6ed;
+}
+
+.chart-box h3 {
+    font-size: 16px;
+    color: #1F3864;
+    margin-bottom: 12px;
+}
+
+.bar-wrapper {
+    margin-bottom: 12px;
+}
+
+.bar-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 4px;
+    color: #555;
+}
+
+.bar {
+    height: 30px;
+    line-height: 30px;
+    color: white;
+    padding-left: 12px;
+    font-weight: bold;
+    border-radius: 5px;
+    transition: width 0.4s ease;
+}
+
+.old-bar {
+    background-color: #d9534f;
+    width: 100%;
+}
+
+.new-bar {
+    background-color: #28a745;
+    width: 62.5%;
 }
