@@ -35,11 +35,18 @@ function calculate() {
   out.innerText = "Overall speedup = " + answer.toFixed(2);
 }
 
+function updateSlider() {
+  document.getElementById("fraction").value = document.getElementById("slider").value;
+  calculate();
+}
+
 function runTests() {
   const tests = [
     { f: 0.6, s: 2, expected: 1.43 },
     { f: 0.8, s: 4, expected: 2.5 },
-    { f: 0.5, s: 10, expected: 1.82 }
+    { f: 0.5, s: 10, expected: 1.82 },
+    { f: 0, s: 5, expected: 1 },
+    { f: 1, s: 4, expected: 4 }
   ];
 
   tests.forEach(function (t, i) {
