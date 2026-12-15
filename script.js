@@ -1,60 +1,65 @@
-function speedup(f, s) {
-  return 1 / ((1 - f) + f / s);
+function onFractionChange(val) {
+    let f = parseFloat(val);
+    if (isNaN(f)) f = 0;
+    if (f < 0) f = 0;
+    if (f > 1) f = 1;
+
+    document.getElementById("fraction-slider").value = f;
+    document.getElementById("fraction").value = f.toFixed(2);
+
+    const percent = Math.round(f * 100);
+    const badge = document.getElementById("fraction-display");
+    badge.innerText = f.toFixed(2) + " (" + percent + "%)";
+    badge.classList.add("changed");
+
+    document.body.classList.add("active-theme");
+    document.querySelector(".container").classList.add("active-state");
+    document.getElementById("new-time-bar").classList.add("boosted-bar");
+
+    updatePreviewFromSlider();
 }
 
-function checkInputs(fText, sText) {
-  if (fText.trim() === "" || sText.trim() === "") {
-    return { ok: false, message: "Please fill in both boxes." };
-  }
-  const f = Number(fText);
-  const s = Number(sText);
-  if (isNaN(f) || isNaN(s)) {
-    return { ok: false, message: "Please type numbers only." };
-  }
-  if (f < 0 || f > 1) {
-    return { ok: false, message: "Fraction must be between 0 and 1." };
-  }
-  if (s <= 0) {
-    return { ok: false, message: "Speedup of the part must be greater than 0." };
-  }
-  return { ok: true, f: f, s: s };
+function onSpeedupChange() {
+    updatePreviewFromSlider();
 }
 
-function calculate() {
-  const fText = document.getElementById("fraction").value;
-  const sText = document.getElementById("speedup").value;
-  const out = document.getElementById("result");
-  const check = checkInputs(fText, sText);
+function updatePreviewFromSlider() {
+    const f = parseFloat(document.getElementById("fraction").value);
+    const s = parseFloat(document.getElementById("speedup-input").value);
+    const resultBox = document.getElementById("result");
 
-  if (!check.ok) {
-    out.innerText = check.message;
-    return;
-  }
+    if (isNaN(f) || f < 0 || f > 1 || isNaN(s) || s < 1) {
+        resultBox.className = "error-result";
+        resultBox.innerText = "Error: f 0 se 1 ke darmiyan aur s >= 1 hona chahiye.";
+        return;
+    }
 
-  const answer = speedup(check.f, check.s);
-  out.innerText = "Overall speedup = " + answer.toFixed(2);
+    const speedup = 1 / ((1 - f) + (f / s));
+    const newWidthPercent = Math.max(10, Math.min(100, (1 / speedup) * 100));
+
+    resultBox.className = "updated-result";
+    resultBox.innerText = "Speedup (f = " + f.toFixed(2) + ", s = " + s + "): " + speedup.toFixed(2) + "x";
+
+    const newBar = document.getElementById("new-time-bar");
+    newBar.style.width = newWidthPercent.toFixed(1) + "%";
+    newBar.innerText = (1 / speedup).toFixed(2) + "x time";
 }
 
-function updateSlider() {
-  document.getElementById("fraction").value = document.getElementById("slider").value;
-  calculate();
+function calculateSpeedup() {
+    const btn = document.getElementById("calc-btn");
+    btn.classList.add("clicked-btn");
+    setTimeout(() => btn.classList.remove("clicked-btn"), 500);
+    updatePreviewFromSlider();
 }
 
-function runTests() {
-  const tests = [
-    { f: 0.6, s: 2, expected: 1.43 },
-    { f: 0.8, s: 4, expected: 2.5 },
-    { f: 0.5, s: 10, expected: 1.82 },
-    { f: 0, s: 5, expected: 1 },
-    { f: 1, s: 4, expected: 4 }
-  ];
-
-  tests.forEach(function (t, i) {
-    const answer = Number(speedup(t.f, t.s).toFixed(2));
-    const result = answer === t.expected ? "PASS" : "FAIL";
-    console.log("Example " + (i + 1) + ": f = " + t.f + ", s = " + t.s +
-      " | expected = " + t.expected + " | got = " + answer + " | " + result);
-  });
+function resetForm() {
+    document.getElementById("fraction-slider").value = 0.50;
+    document.getElementById("fraction").value = "0.50";
+    document.getElementById("speedup-input").value = "4";
+    document.getElementById("fraction-display").innerText = "0.50 (50%)";
+    document.getElementById("fraction-display").classList.remove("changed");
+    document.body.classList.remove("active-theme");
+    document.querySelector(".container").classList.remove("active-state");
+    document.getElementById("new-time-bar").classList.remove("boosted-bar");
+    updatePreviewFromSlider();
 }
-
-runTests();
