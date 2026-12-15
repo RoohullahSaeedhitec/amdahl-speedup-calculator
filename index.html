@@ -10,38 +10,41 @@
     <div class="container">
         <h1>Amdahl's Law Speedup Calculator</h1>
 
-        <!-- Feature 1 & 2: Fraction Input + Interactive Slider -->
+        <!-- Feature 1 & 2: Fraction Slider + Number Input -->
         <div class="input-group">
             <label for="fraction-slider">
-                Fraction Improved (f): <span id="fraction-display" class="badge">0.50 (50%)</span>
+                Fraction Improved (f):
+                <span id="fraction-display" class="badge">0.50 (50%)</span>
             </label>
-            <input type="range" id="fraction-slider" min="0" max="1" step="0.01" value="0.50" oninput="syncSliderToInput()">
-            <input type="number" id="fraction" placeholder="e.g., 0.50" step="0.01" min="0" max="1" value="0.50" oninput="syncInputToSlider()">
+            <input type="range" id="fraction-slider" min="0" max="1" step="0.01" value="0.50" oninput="onFractionChange(this.value)">
+            <input type="number" id="fraction" placeholder="e.g., 0.50" step="0.01" min="0" max="1" value="0.50" oninput="onFractionChange(this.value)">
         </div>
 
-        <!-- Speedup of Enhanced Part (s) -->
+        <!-- Feature 1: Speedup of Enhanced Part (s) -->
         <div class="input-group">
             <label for="speedup-input">Speedup of Enhanced Part (s):</label>
-            <input type="number" id="speedup-input" placeholder="e.g., 4" min="1" value="4">
+            <input type="number" id="speedup-input" placeholder="e.g., 4" min="1" value="4" oninput="onSpeedupChange()">
         </div>
 
-        <button onclick="calculateAmdahl()">Calculate Speedup</button>
+        <!-- Buttons -->
+        <div class="btn-row">
+            <button id="calc-btn" onclick="calculateSpeedup()">Calculate Speedup</button>
+            <button id="reset-btn" type="button" onclick="resetForm()">Reset</button>
+        </div>
 
         <!-- Result Area -->
-        <div id="result" class="result-card">
-            Adjust the slider or enter values to see speedup...
-        </div>
+        <div id="result">Feature 1 aur Feature 2 test karne ke liye slider move karein ya Calculate dabayein.</div>
 
-        <!-- Visual Bar Chart -->
+        <!-- Bar Chart Area -->
         <div class="chart-box">
             <h3>Execution Time Comparison</h3>
             <div class="bar-wrapper">
                 <span class="bar-label">Old Execution Time (100%)</span>
-                <div id="old-time-bar" class="bar old-bar">1.00x</div>
+                <div id="old-time-bar" class="bar">1.00x</div>
             </div>
             <div class="bar-wrapper">
                 <span class="bar-label">New Execution Time</span>
-                <div id="new-time-bar" class="bar new-bar">0.625x</div>
+                <div id="new-time-bar" class="bar">0.625x</div>
             </div>
         </div>
     </div>
